@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovi Caption - বাংলা ক্যাপশন জেনারেটর</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: 'Hind Siliguri', sans-serif;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #b895ff;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 10px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  line-height: 1.4;
+}
+
+.hero p {
+  color: #aab3c8;
+}
+
+.panel {
+  background: #151d30;
+  border: 1px solid #293550;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 30px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.category {
+  background: #25314b;
+  color: white;
+}
+
+.category.active {
+  background: #8052df;
+}
+
+.result {
+  margin-top: 22px;
+  background: #202747;
+  border: 1px solid #51417c;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.caption {
+  font-size: 23px;
+  line-height: 1.7;
+  min-height: 75px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary {
+  background: linear-gradient(135deg,#9257ee,#5968ee);
+  color: white;
+}
+
+.secondary {
+  background: #34415e;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #8290aa;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  .categories {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <div class="logo">✦ Ovi Caption</div>
+  <span>বাংলা ক্যাপশন</span>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>তোমার মনের কথা,<br>ক্যাপশনে প্রকাশ করো! ❤️</h1>
+  <p>এক ক্লিকেই খুঁজে নাও সুন্দর বাংলা ক্যাপশন।</p>
+</section>
+
+<section class="panel">
+
+<h2>ক্যাটাগরি নির্বাচন করো</h2>
+
+<div class="categories">
+
+<button class="category active" data-cat="ভালোবাসা">❤️ ভালোবাসা</button>
+<button class="category" data-cat="কষ্ট">💔 কষ্ট</button>
+<button class="category" data-cat="অ্যাটিটিউড">😎 অ্যাটিটিউড</button>
+<button class="category" data-cat="প্রকৃতি">🌿 প্রকৃতি</button>
+<button class="category" data-cat="রোমান্টিক">🥰 রোমান্টিক</button>
+<button class="category" data-cat="ইসলামিক">🤲 ইসলামিক</button>
+<button class="category" data-cat="ফেসবুক">📱 ফেসবুক</button>
+<button class="category" data-cat="বন্ধুত্ব">🫂 বন্ধুত্ব</button>
+
+</div>
+
+<div class="result">
+
+<p id="selected">❤️ ভালোবাসা ক্যাপশন</p>
+
+<div class="caption" id="caption">
+ভালোবাসা মানে হাজারো মানুষের ভিড়েও একজনকেই খুঁজে নেওয়া। ❤️
+</div>
+
+<div class="actions">
+
+<button class="primary" id="generate">
+🔄 নতুন ক্যাপশন
+</button>
+
+<button class="secondary" id="copy">
+📋 কপি করো
+</button>
+
+<button class="secondary" id="share">
+ফেসবুকে শেয়ার ↗
+</button>
+
+</div>
+</div>
+
+</section>
+</main>
+
+<footer>
+© 2026 Ovi Caption | Made with ❤️
+</footer>
+
+<script>
+
+const captions = {
+
+"ভালোবাসা": [
+"ভালোবাসা মানে হাজারো মানুষের ভিড়েও একজনকেই খুঁজে নেওয়া। ❤️",
+"তোমার হাসিতেই আমার পৃথিবীর সব সুখ। 🌸",
+"কিছু মানুষ জীবনটাকে সুন্দর করে দেয়। 💗"
+],
+
+"কষ্ট": [
+"হাসির আড়ালেও কিছু গল্প নীরবে কাঁদে। 💔",
+"সবাই পাশে থাকার কথা বলে, কিন্তু সবাই থাকে না।",
+"নীরবতাও কখনো অনেক কথা বলে।"
+],
+
+"অ্যাটিটিউড": [
+"আমি কারো মতো নই, আমি আমার নিজের মতো। 😎",
+"নিজের গল্পের নায়ক নিজেই হও। 🔥",
+"আমাকে বুঝতে হলে আগে নিজেকে চিনতে শেখো।"
+],
+
+"প্রকৃতি": [
+"প্রকৃতির নীরবতায় খুঁজে পাই মনের শান্তি। 🌿",
+"আকাশের বিশালতা মনে করিয়ে দেয় স্বপ্নও বড় হওয়া চাই।",
+"একটু সবুজ, একটু বাতাস—মন ভালো করার জন্য যথেষ্ট।"
+],
+
+"রোমান্টিক": [
+"তোমার পাশে থাকলেই সময়টা সুন্দর লাগে। 🥰",
+"তুমি আছো বলেই সাধারণ দিনগুলোও বিশেষ।",
+"তোমার চোখে হারিয়ে যাওয়াটাও আমার প্রিয় অভ্যাস।"
+],
+
+"ইসলামিক": [
+"আল্লাহর উপর ভরসা রাখো। 🤲",
+"সবর করো, নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।",
+"প্রতিটি নতুন সকাল আল্লাহর দেওয়া নতুন সুযোগ।"
+],
+
+"ফেসবুক": [
+"জীবন ছোট, তাই প্রতিটি মুহূর্ত সুন্দর করে বাঁচো। ✨",
+"নিজের মতো থাকো, কারণ আসল পরিচয় সেখানেই।",
+"ছোট ছোট সুখগুলোই জীবনের বড় সম্পদ।"
+],
+
+"বন্ধুত্ব": [
+"বন্ধু মানে অকারণ হাসির সবচেয়ে সুন্দর কারণ। 🫂",
+"সত্যিকারের বন্ধুত্ব কখনো দূরত্ব মানে না।",
+"কিছু বন্ধুত্ব পরিবারের মতো।"
+]
+
+};
+
+let current = "ভালোবাসা";
+let last = captions[current][0];
+
+const captionBox = document.getElementById("caption");
+
+function generateCaption() {
+
+const list = captions[current];
+
+let choices = list.filter(item => item !== last);
+
+if (!choices.length) choices = list;
+
+last = choices[Math.floor(Math.random() * choices.length)];
+
+captionBox.textContent = last;
+
+}
+
+document.querySelectorAll(".category").forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
+
+btn.classList.add("active");
+
+current = btn.dataset.cat;
+
+document.getElementById("selected").textContent = btn.textContent.trim() + " ক্যাপশন";
+
+generateCaption();
+
+});
+
+});
+
+document.getElementById("generate").onclick = generateCaption;
+
+document.getElementById("copy").onclick = async () => {
+
+try {
+  await navigator.clipboard.writeText(last);
+} catch (e) {
+  const area = document.createElement("textarea");
+  area.value = last;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+}
+
+document.getElementById("copy").textContent = "✅ কপি হয়েছে";
+
+setTimeout(() => {
+  document.getElementById("copy").textContent = "📋 কপি করো";
+}, 1500);
+
+};
+
+document.getElementById("share").onclick = () => {
+
+const url = "https://www.facebook.com/sharer/sharer.php?u=" +
+encodeURIComponent(location.href);
+
+window.open(url, "_blank");
+
+};
+
+</script>
+
+</body>
+</html>
